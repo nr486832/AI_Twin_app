@@ -1,0 +1,180 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL RESET
+========================================= */
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #edf1fa;
+  background: #030916;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --bg-main: #030916;
+  --bg-sidebar: #050d1c;
+  --bg-panel: #071225;
+  --bg-card: #101d32;
+  --bg-input: #1c293c;
+
+  --border: #202b3b;
+  --border-light: #34425b;
+
+  --text-primary: #edf1fa;
+  --text-secondary: #9ca9bc;
+
+  --primary: #6957ed;
+  --primary-hover: #806cf5;
+
+  --success: #24d47b;
+  --danger: #ff7777;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* =========================================
+   2. FORM ELEMENTS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   3. SCROLLBAR
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #34425b transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #34425b;
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #596987;
+}
+
+/* =========================================
+   4. ROOT APPLICATION CONTAINER
+========================================= */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+}
+
+.messenger {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-main);
+}
+
+/* =========================================
+   5. RESPONSIVE SUPPORT
+========================================= */
+
+@media (max-width: 900px) {
+  .messenger {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .messenger {
+    grid-template-columns: 85px minmax(0, 1fr);
+  }
+}
+
+/* =========================================
+   6. ACCESSIBILITY
+========================================= */
+
+::selection {
+  background: #6957ed;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+python-dotenv
+SQLAlchemy
+pyodbc
+
+# Databricks AI integration
+openai
+
+# PostgreSQL database
+asyncpg
+alembic
+
+# Custom authentication and security
+pwdlib[argon2]
+PyJWT[crypto]
+email-validator
